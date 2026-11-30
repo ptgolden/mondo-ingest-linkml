@@ -18,7 +18,7 @@ description: >-
   (3) Mappings are inlined on the term they are about, using the sssom-schema
   package's own slots, so the SSSOM file is a projection of this data, not a
   second source of truth.
-version: 0.6.0
+version: 0.7.0
 license: https://creativecommons.org/publicdomain/zero/1.0/
 
 prefixes:
@@ -90,10 +90,13 @@ classes:
       source_license:
         range: uri
         slot_uri: dcterms:license
-      source_download_url:
-        description: The URL this release was actually built from.
+      source_download_urls:
+        description: >-
+          The URLs this release was actually built from: one for a source that is
+          a single file, several for one put together from several. Left out for
+          a source whose URLs can't be published: OMIM's contain its download key.
         range: uri
-        required: true
+        multivalued: true
       schema_version:
         description: Version of this schema the release was validated against.
         required: true
@@ -107,8 +110,14 @@ classes:
   Term:
     description: A class/concept in the source, identified by its CURIE in Mondo's prefix space.
     # OWL rendering (linkml-owl): each Term is an owl:Class. Each slot says how it is
-    # rendered: an `owl` axiom type (using the slot_uri), or an `owl.template` in OWL
-    # functional syntax for the structured ones.
+    # rendered. An `owl` axiom type, using the slot_uri, does for text, a boolean or a
+    # reference to another term. Four slots need an `owl.template`, in OWL functional
+    # syntax, with render_owl.py's iri() and literal():
+    # - synonyms, relationships and mappings hold objects, and each object is one axiom
+    #   made from several of its slots;
+    # - subsets holds identifiers that aren't terms. linkml-owl would write a
+    #   uriorcurie as text: it tests for the class Uriorcurie, and a loaded value is a
+    #   URIorCURIE, its parent.
     annotations:
       owl: Class
     attributes:
@@ -119,8 +128,14 @@ classes:
         # on each slot because gen-pydantic ignores patterns on types.
         pattern: &curie "^[A-Za-z_][A-Za-z0-9_.-]*:\\S+$"
       label:
+        description: >-
+          The term's name in the source. Every term has one unless it is deprecated.
+          A source can keep an identifier it has retired without saying what it was
+          called (OMIM's moved entries, OncoTree's precursor codes), and then there
+          is nothing to take the name from. Mondo keeps its own merged terms the
+          same way (monarch-initiative/mondo#889). The condition is checked when a
+          release is built, not by this schema.
         slot_uri: rdfs:label
-        required: true
         annotations:
           owl: AnnotationAssertion
       definition:
@@ -135,8 +150,15 @@ classes:
         annotations:
           owl.template: |-
             {% for s in synonyms %}
-            AnnotationAssertion({% if s.synonym_type %}Annotation(oboInOwl:hasSynonymType {{ iri(s.synonym_type) }}) {% endif %}{{ iri(s.scope.meaning) }} {{ iri(id) }} "{{ s.text | replace('\\', '\\\\') | replace('"', '\\"') }}")
-            {% if s.synonym_type %}SubAnnotationPropertyOf({{ iri(s.synonym_type) }} oboInOwl:SynonymTypeProperty){% endif %}
+            AnnotationAssertion(
+              {% if s.synonym_type %}
+              Annotation(oboInOwl:hasSynonymType {{ iri(s.synonym_type) }})
+              {% endif %}
+              {{ iri(s.scope.meaning) }} {{ iri(id) }} {{ literal(s.text) }}
+            )
+            {% if s.synonym_type %}
+            SubAnnotationPropertyOf({{ iri(s.synonym_type) }} oboInOwl:SynonymTypeProperty)
+            {% endif %}
             {% endfor %}
       parents:
         description: >-
@@ -194,10 +216,20 @@ classes:
         range: TermMapping
         multivalued: true
         inlined_as_list: true
+        # In OWL a mapping's object is an IRI, except an xref's (oboInOwl:hasDbXref),
+        # which OBO has as text: the CURIE.
         annotations:
           owl.template: |-
             {% for m in mappings %}
-            AnnotationAssertion(Annotation(sssom:mapping_justification {{ iri(m.mapping_justification) }}){% if m.comment %} Annotation(rdfs:comment "{{ m.comment | replace('\\', '\\\\') | replace('"', '\\"') }}"){% endif %} {{ iri(m.predicate_id) }} {{ iri(id) }} {{ iri(m.object_id) }})
+            {% set is_xref = m.predicate_id == 'oboInOwl:hasDbXref' %}
+            AnnotationAssertion(
+              Annotation(sssom:mapping_justification {{ iri(m.mapping_justification) }})
+              {% if m.comment %}
+              Annotation(rdfs:comment {{ literal(m.comment) }})
+              {% endif %}
+              {{ iri(m.predicate_id) }} {{ iri(id) }}
+              {{ literal(m.object_id) if is_xref else iri(m.object_id) }}
+            )
             {% endfor %}
   Synonym:
     attributes:

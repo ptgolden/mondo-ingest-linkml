@@ -5,34 +5,48 @@
 # One map for every source, shipped with mondo-source. It follows mondo-ingest's own
 # conventions: for ORDO, the bases in its src/ontology/metadata/ordo.metadata.sssom.yml,
 # plus MONDO and icd11.foundation as they appear in its released mappings/ordo.sssom.tsv
-# (v2026-01-24); for ICD10WHO, its metadata/icd10who.yml.
+# (v2026-01-24); for ICD10WHO, its metadata/icd10who.yml; for the targets of DOID's
+# xrefs, Mondo's own metadata/mondo.sssom.config.yml, placeholders included.
 
 # Vocabulary
 - {prefix: oboInOwl, uri_prefix: "http://www.geneontology.org/formats/oboInOwl#"}
 - {prefix: skos, uri_prefix: "http://www.w3.org/2004/02/skos/core#"}
 - {prefix: semapv, uri_prefix: "https://w3id.org/semapv/vocab/"}
+- {prefix: OMO, uri_prefix: "http://purl.obolibrary.org/obo/OMO_"}
 # Not "mondo": LinkML treats prefixes case-insensitively, so it would collide with MONDO.
 - {prefix: mondo_vocab, uri_prefix: "http://purl.obolibrary.org/obo/mondo#"}
 # NCIT's own subsets (ncit#oncotree_slim). Not "ncit", for the same reason.
 - {prefix: ncit_vocab, uri_prefix: "http://purl.obolibrary.org/obo/ncit#"}
+- {prefix: doid_vocab, uri_prefix: "http://purl.obolibrary.org/obo/doid#"}
 - {prefix: RO, uri_prefix: "http://purl.obolibrary.org/obo/RO_"}
 - {prefix: orcid, uri_prefix: "https://orcid.org/"}
 
 # Terms and mapping targets
-- {prefix: Orphanet, uri_prefix: "http://www.orpha.net/ORDO/Orphanet_"}
+- {prefix: Orphanet, uri_prefix: "http://www.orpha.net/ORDO/Orphanet_", prefix_synonyms: [ORDO]}
 - {prefix: MONDO, uri_prefix: "http://purl.obolibrary.org/obo/MONDO_"}
-- {prefix: OMIM, uri_prefix: "https://omim.org/entry/"}
+- {prefix: OMIM, uri_prefix: "https://omim.org/entry/", prefix_synonyms: [MIM]}
+- {prefix: OMIMPS, uri_prefix: "https://omim.org/phenotypicSeries/PS"}
 - {prefix: ICD10, uri_prefix: "http://apps.who.int/classifications/icd10/browse/2010/en#/", prefix_synonyms: [ICD-10]}
-# NOTE: ORDO's ICD-11 codes are MMS codes (e.g. LD28.01), not Foundation IDs, but
-# mondo-ingest files them under icd11.foundation. Kept for compatibility.
-- {prefix: icd11.foundation, uri_prefix: "http://id.who.int/icd/entity/", prefix_synonyms: [ICD-11]}
+# NOTE: ORDO's and DOID's ICD-11 codes are MMS codes (e.g. LD28.01), not Foundation IDs,
+# but mondo-ingest files them under icd11.foundation. Kept for compatibility.
+- {prefix: icd11.foundation, uri_prefix: "http://id.who.int/icd/entity/", prefix_synonyms: [ICD-11, ICD11]}
 - {prefix: MESH, uri_prefix: "http://identifiers.org/mesh/", prefix_synonyms: [MeSH]}
-- {prefix: UMLS, uri_prefix: "http://linkedlifedata.com/resource/umls/id/"}
-- {prefix: MedDRA, uri_prefix: "https://identifiers.org/meddra/"}
+- {prefix: UMLS, uri_prefix: "http://linkedlifedata.com/resource/umls/id/", prefix_synonyms: [UMLS_CUI]}
+- {prefix: MedDRA, uri_prefix: "https://identifiers.org/meddra/", prefix_synonyms: [MEDDRA]}
 - {prefix: ICD10WHO, uri_prefix: "https://icd.who.int/browse10/2019/en#/"}
 # NOTE: a placeholder, the one Mondo's own SSSOM config has for ONCOTREE.
 - {prefix: ONCOTREE, uri_prefix: "http://purl.obolibrary.org/obo/mondo/mappings/unknown_prefix/ONCOTREE/"}
-- {prefix: NCIT, uri_prefix: "http://purl.obolibrary.org/obo/NCIT_"}
+- {prefix: NCIT, uri_prefix: "http://purl.obolibrary.org/obo/NCIT_", prefix_synonyms: [NCI]}
+- {prefix: DOID, uri_prefix: "http://purl.obolibrary.org/obo/DOID_"}
+- {prefix: EFO, uri_prefix: "http://www.ebi.ac.uk/efo/EFO_"}
+- {prefix: ICD10CM, uri_prefix: "http://purl.bioontology.org/ontology/ICD10CM/"}
+- {prefix: SCTID, uri_prefix: "http://identifiers.org/snomedct/"}
+# NOTE: placeholders, as Mondo's SSSOM config has them. mondo-ingest's DOID metadata
+# gives ICD9CM, GARD, ICDO and KEGG other bases (icd.codes, bioregistry.io, kegg.jp).
+- {prefix: ICD9CM, uri_prefix: "http://purl.obolibrary.org/obo/mondo/mappings/unknown_prefix/ICD9CM/"}
+- {prefix: GARD, uri_prefix: "http://purl.obolibrary.org/obo/mondo/mappings/unknown_prefix/GARD/"}
+- {prefix: ICDO, uri_prefix: "http://purl.obolibrary.org/obo/mondo/mappings/unknown_prefix/ICDO/"}
+- {prefix: KEGG, uri_prefix: "http://purl.obolibrary.org/obo/mondo/mappings/unknown_prefix/KEGG/"}
 
 # Gene-disease relation targets
 - {prefix: HGNC, uri_prefix: "http://identifiers.org/hgnc/"}

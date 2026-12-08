@@ -1,11 +1,12 @@
-# -> Term.mappings, from three places:
+# -> Term.mappings, from two places:
 #
 # - DOID's xrefs, with the predicate oboInOwl:hasDbXref. Not those with four prefixes
 #   that mondo-ingest's rm_xref_by_prefix.ru removes;
-# - DOID's own SKOS mappings (exact, broad, narrow, close, related);
-# - Mondo's reading of a term's only OMIM xref as an exact match, where the term isn't
-#   deprecated (mondo-ingest's fix_make_omim_exact.ru). This one is Mondo's rule, not
-#   something DOID states.
+# - DOID's own SKOS mappings (exact, broad, narrow, close, related).
+#
+# Only what DOID states. mondo-ingest also reads a term's only OMIM xref as an exact
+# match (fix_make_omim_exact.ru). That is Mondo's inference, for whatever aligns the
+# sources to make: the xrefs it is made from are all here.
 #
 # DOID writes its targets as "PREFIX:local" strings, with its own prefixes (MIM, NCI,
 # ORDO, UMLS_CUI). finalize standardises them with prefixes.yaml, where those are
@@ -14,7 +15,6 @@
 # of the edition it was taken from.
 #
 # DOID doesn't say how it arrived at any of these, hence the justification.
-PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX oio: <http://www.geneontology.org/formats/oboInOwl#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX semapv: <https://w3id.org/semapv/vocab/>
@@ -30,17 +30,6 @@ WHERE {
   {
     VALUES ?predicate_id { skos:exactMatch skos:broadMatch skos:narrowMatch skos:closeMatch skos:relatedMatch }
     ?id ?predicate_id ?stated .
-  }
-  UNION
-  {
-    ?id oio:hasDbXref ?stated .
-    FILTER(STRSTARTS(STR(?stated), "MIM:"))
-    FILTER NOT EXISTS { ?id owl:deprecated ?deprecated }
-    FILTER NOT EXISTS {
-      ?id oio:hasDbXref ?other .
-      FILTER(STRSTARTS(STR(?other), "MIM:") && ?other != ?stated)
-    }
-    BIND(skos:exactMatch AS ?predicate_id)
   }
   BIND(REPLACE(REPLACE(STR(?stated), "^MIM:PS", "OMIMPS:"), "^SNOMEDCT_US_[0-9_]+:", "SCTID:") AS ?object_id)
   BIND(semapv:UnspecifiedMatching AS ?mapping_justification)

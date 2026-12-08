@@ -33,6 +33,10 @@ dev = [
     "sssom>=0.4.17",
 ]
 
+[tool.pytest.ini_options]
+# A source's tests sit beside its code. Its downloads and its build are never tests.
+norecursedirs = [".*", "tmp", "release"]
+
 [tool.pyright]
 venvPath = "."
 venv = ".venv"

@@ -74,8 +74,9 @@ source RDF --mondo-source assemble: load into Oxigraph, SPARQL updates, SELECTs-
   NCIT (812 MB, 10.8M triples) loads with a 2.2 GB peak and queries in about 0.5 GB.
   For a small source this costs time (ORDO's extraction: about 19 s instead of 5 s).
   - The signature reports are `mondo-source select` over the same kind of store.
-  - `render-owl` writes the ontology header and annotation property declarations
-    itself, on linkml-owl's py-horned-owl document. The result is the same graph
+  - `render-owl` writes the ontology header and the declarations itself (annotation
+    properties, and the property and class of each relationship), on linkml-owl's
+    py-horned-owl document. The result is the same graph
     `robot annotate` made, apart from the build date.
   - The mirror is the download, converted to RDF/XML if it isn't already. mondo-ingest
     made it with `robot merge` + `odk:normalize --add-source true`, which loads the whole

@@ -43,6 +43,7 @@ TERMS = [
             },
             {"predicate_id": "oboInOwl:hasDbXref", "object_id": "EX:8", "mapping_justification": JUSTIFICATION},
         ],
+        "relationships": [{"predicate": "EX:caused_by", "target": "EX:7"}],
     },
     {"id": "EX:2", "deprecated": True, "replaced_by": "EX:1"},
 ]
@@ -101,6 +102,17 @@ def test_an_xrefs_object_is_the_curie_as_text(rendered):
 
     assert objects(rendered, EX + "1", OIO + "hasDbXref") == [ox.Literal("EX:8")]
     assert [row["target"] for row in justified] == [ox.Literal("EX:8")]
+
+
+def test_a_relationship_is_a_restriction_with_its_property_and_class_declared(rendered):
+    restrictions = rendered.query(
+        f"SELECT ?property ?class WHERE {{ <{EX}1> <{RDFS}subClassOf> ?r ."
+        f" ?r <{OWL}onProperty> ?property ; <{OWL}someValuesFrom> ?class }}"
+    )
+
+    assert [(row["property"].value, row["class"].value) for row in restrictions] == [(EX + "caused_by", EX + "7")]
+    assert objects(rendered, EX + "caused_by", RDF + "type") == [ox.NamedNode(OWL + "ObjectProperty")]
+    assert objects(rendered, EX + "7", RDF + "type") == [ox.NamedNode(OWL + "Class")]
 
 
 def test_the_header_and_the_annotation_properties_are_written(rendered):

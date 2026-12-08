@@ -10,9 +10,11 @@ Four additions to linkml-owl's own CLI:
 - an ontology header (linkml-owl writes none): the component's ontology and version
   IRIs, and annotations from the release metadata (HEADER), on linkml-owl's
   py-horned-owl document;
-- declarations for the annotation properties used. py-horned-owl writes none, and
+- declarations py-horned-owl doesn't write. For the annotation properties used:
   without them an OWL parser can't tell a SubAnnotationPropertyOf (synonym types,
-  subsets) from an object property axiom.
+  subsets) from an object property axiom. For the property and the class of each
+  relationship: the class is often not a term (a gene), and OWL 2 DL wants both
+  declared.
 """
 
 import json
@@ -32,10 +34,14 @@ from pyhornedowl.model import (
     Annotation,
     AnnotationAssertion,
     AnnotationProperty,
+    Class,
+    ObjectProperty,
+    ObjectSomeValuesFrom,
     OntologyAnnotation,
     OntologyID,
     SimpleLiteral,
     SubAnnotationPropertyOf,
+    SubClassOf,
 )
 
 from mondo_source.prefixes import load_converter
@@ -86,6 +92,9 @@ class Dumper(OWLDumper):
                 used.add(prop)
         for prop in sorted(used - BUILT_IN):
             doc.declare_annotation_property(doc.iri(prop))
+        for prop, target in sorted(set(relationships(doc))):
+            doc.declare_object_property(doc.iri(prop))
+            doc.declare_class(doc.iri(target))
         return doc
 
     def _element_to_template_dict(self, element, val=None):
@@ -118,6 +127,16 @@ def annotation_properties(doc: PyIndexedOntology):
             yield str(c.sub.first)
             yield str(c.sup.first)
         yield from (str(a.ap.first) for a in axiom.ann)
+
+
+def relationships(doc: PyIndexedOntology):
+    """The property and the class, as IRIs, of each `R some T` a class is a subclass of."""
+    for axiom in doc.get_axioms():
+        c = axiom.component
+        if not (isinstance(c, SubClassOf) and isinstance(c.sup, ObjectSomeValuesFrom)):
+            continue
+        if isinstance(c.sup.ope, ObjectProperty) and isinstance(c.sup.bce, Class):
+            yield str(c.sup.ope.first), str(c.sup.bce.first)
 
 
 def main(

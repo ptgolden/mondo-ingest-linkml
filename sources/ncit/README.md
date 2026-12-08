@@ -52,24 +52,19 @@ download.
 | Subsets | The component's 31,904, plus 613 |
 | Deprecated, xrefs | None on either side |
 
-The differences, all in mondo-ingest's component:
+The differences are all on mondo-ingest's side, and are written up in
+[MONDO-INGEST-BUGS.md](MONDO-INGEST-BUGS.md):
 
-- **1,546 synonyms and 18 definitions are missing from it.** NCIT annotates some
-  synonym axioms with a source code (P385) or subsource (P386), and some definitions
-  with an attribution (P381). The recipe drops three kinds of axiom annotation by name,
-  then removes every axiom that mentions a property not in `config/properties.txt`,
-  which takes these synonyms and definitions with it. A synonym survives only if
-  another of its axioms has neither annotation.
-- **613 memberships of `ncit#oncotree_slim` are missing from it.** The same step:
+- **1,546 synonyms and 18 definitions are missing from the component.** Its property
+  filter removes a synonym or definition whose axiom carries an annotation the recipe
+  didn't strip first (bug 1).
+- **613 memberships of `ncit#oncotree_slim` are missing from it.** The same filter:
   that subset is declared as an annotation property, where NCIT's other subsets are
-  classes.
+  classes (bug 2).
+- **It has labels and synonyms on about 210,000 NCIT classes**, most of which it
+  doesn't contain, as with ORDO's genes (bug 3).
 - **33 classes are in it that aren't terms here.** They are outside the branches and
-  are not parents of anything in them (`C3056` Castleman Disease, `C38640` Neoplastic
-  B-Lymphocyte). They are in the component because a logical definition, theirs or a
-  branch class's, mentions both.
-- **It has 210,009 labels and 617,089 synonyms on NCIT classes**, most on classes it
-  doesn't contain, as with ORDO's genes. `ncit_mapping_status.tsv` has 209,933 rows
-  for that reason.
+  are not parents of anything in them. A logical definition keeps them there.
 
 **Reasoning adds four parents in the branches.** The schema has no slot for NCIT's
 equivalence axioms, and mondo-ingest reasons over the merged components before its

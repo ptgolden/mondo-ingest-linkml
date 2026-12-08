@@ -13,7 +13,7 @@ shared rules (`make`, `make bundle`, `make validate`, `make refresh`; see the
 | `sparql/02-as-obo.ru` | ORDO's conventions rewritten as OBO ones, for the shared queries: `alternative_term` as exact synonym, `efo:definition`, Inactive clinical entity as deprecated, Moved to as `replaced_by`, Referred to as `consider` |
 | `sparql/mappings.rq` | ORDO's qualified xrefs as SSSOM mappings, the precision code as predicate |
 | `sparql/relationships.rq` | gene relations, turned around onto the disease |
-| `sparql/subsets.rq` | `mondo#ordo_<category>` subsets |
+| `sparql/subsets.rq` | `mondo#ordo_<category>` subsets, in place of the shared query: ORDO has no `inSubset` |
 | `ordo.metadata.sssom.yml` | mondo-ingest's own SSSOM metadata for ORDO |
 
 Terms, synonyms, parents, `consider` and the release metadata come from mondo-source's

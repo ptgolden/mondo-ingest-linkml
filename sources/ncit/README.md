@@ -19,11 +19,10 @@ OBO properties, so nothing has to be rewritten before the shared queries read it
 |---|---|
 | `sparql/01-mark-in-scope.ru` | the scope: the two branches, as in mondo-ingest's `ncit-relevant-signature.sparql`, and the parents their classes have outside them |
 | `sparql/parents.rq` | replaces the shared query: a parent outside the branches gets no parents of its own |
-| `sparql/subsets.rq` | `oboInOwl:inSubset`, as it stands |
 | `ncit.metadata.sssom.yml` | SSSOM metadata for the empty mapping set |
 
-Labels, definitions, synonyms and the release metadata come from mondo-source's shared
-queries. No `STRIP_BRACKETS`: mondo-ingest doesn't run its bracket rule on NCIT.
+Labels, definitions, synonyms, subsets and the release metadata come from mondo-source's
+shared queries. No `STRIP_BRACKETS`: mondo-ingest doesn't run its bracket rule on NCIT.
 
 The whole build, with validation, takes about 75 seconds and 3.9 GB at its peak.
 

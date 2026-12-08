@@ -25,12 +25,12 @@ One Python package, `mondo-source`, and one directory per source:
 | `src/mondo_source` | The shared code and data: the schema, the prefix map, the shared SPARQL, the Python (one `mondo-source` CLI), the make rules (`source.mk`), and files copied from mondo-ingest | A released package, or part of mondo-ingest |
 | `sources/ordo` | ORDO's own: its Makefile settings, SPARQL and SSSOM metadata. [README](sources/ordo/README.md) | ORDO's source repo |
 | `sources/icd10who` | ICD10WHO's own, likewise. [README](sources/icd10who/README.md) | Part of mondo-ingest-icd10who |
-| `sources/ncit` | NCIT's own: its Makefile settings, 3 SPARQL files and SSSOM metadata. [README](sources/ncit/README.md) | NCIT's source repo |
+| `sources/ncit` | NCIT's own: its Makefile settings, 2 SPARQL files and SSSOM metadata. [README](sources/ncit/README.md) | NCIT's source repo |
 | `sources/oncotree` | OncoTree's own: its Makefile, the script that reads its JSON, and SSSOM metadata. [README](sources/oncotree/README.md) | OncoTree's source repo |
 
 No source directory is a package: its Makefile runs the `mondo-source` CLI from the
 project it sits in. The three RDF sources hold no Python: ORDO's is 6 SPARQL files,
-NCIT's is 3 and ICD10WHO's is 2. OncoTree isn't RDF, so its directory has one script,
+NCIT's is 2 and ICD10WHO's is 2. OncoTree isn't RDF, so its directory has one script,
 `extract.py`, which runs in the same environment and imports the package's models.
 
 ## Running it
@@ -99,10 +99,11 @@ source RDF --mondo-source assemble: load into Oxigraph, SPARQL updates, SELECTs-
     - `terms.rq` returns one row per term with all its single-valued slots;
     - every other `<slot>.rq` fills a multivalued slot (`synonyms.rq` → `Term.synonyms`);
     - a row with columns beyond `?id ?<slot>` is a nested object.
-  - The shared queries read OBO-in-OWL: `terms`, `synonyms`, `parents`, `consider` and
-    `metadata` ([sparql/README.md](src/mondo_source/sparql/README.md)).
-    Sources add their own for what has no OBO convention (ORDO's mappings,
-    relationships, subsets), or replace a shared one (ICD10WHO's metadata).
+  - The shared queries read OBO-in-OWL: `terms`, `synonyms`, `parents`, `consider`,
+    `subsets` and `metadata` ([sparql/README.md](src/mondo_source/sparql/README.md)).
+    Sources add their own for what has no OBO convention (ORDO's mappings and
+    relationships), or replace a shared one (ICD10WHO's metadata, ORDO's subsets,
+    NCIT's parents).
   - Mondo's own additions are not in the queries. `finalize.py` adds the label synonyms
     (`mondo:GENERATED_FROM_LABEL`) for every source, and the bracket-stripped ones
     (`mondo:GENERATED`) for a source whose Makefile sets `STRIP_BRACKETS`, so the YAML

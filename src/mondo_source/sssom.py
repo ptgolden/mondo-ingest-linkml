@@ -1,9 +1,11 @@
 """Project a SourceRelease's mappings to an SSSOM TSV.
 
 The SSSOM file is derived, never edited: every row is a mapping inlined on one of
-the release's terms. Set-level metadata comes from a metadata file (for ORDO,
-mondo-ingest's own ordo.metadata.sssom.yml, so the file matches what mondo-ingest
-publishes) plus the release's metadata.
+the release's terms. Its set-level metadata is worked out: the set's IRI is given, its
+version and licence are the release's. A source with more to say (a description, a
+creator, another licence) gives a metadata file, whose slots are added and replace
+those: ORDO's is mondo-ingest's own ordo.metadata.sssom.yml, so that the file matches
+what mondo-ingest publishes.
 """
 
 import csv
@@ -23,6 +25,9 @@ COLUMNS = ["subject_id", "subject_label", "predicate_id", "object_id", "mapping_
 # creator_id as a scalar full ORCID IRI, which makes its own ordo.sssom.tsv fail
 # `sssom validate`; SSSOM wants a list of CURIEs.
 ID_SLOTS = ("creator_id", "author_id", "reviewer_id")
+
+# SSSOM's own IRI for a mapping set whose licence nobody states.
+UNSPECIFIED_LICENSE = "https://w3id.org/sssom/license/unspecified"
 
 
 def project(release: dict, converter: curies.Converter, metadata: dict) -> tuple[dict, list[dict]]:
@@ -48,7 +53,7 @@ def project(release: dict, converter: curies.Converter, metadata: dict) -> tuple
 
     meta = release["metadata"]
     header["mapping_set_version"] = meta["source_version"]
-    header.setdefault("license", meta.get("source_license"))
+    header.setdefault("license", meta.get("source_license", UNSPECIFIED_LICENSE))
     return header, rows
 
 
@@ -64,11 +69,15 @@ def write(header: dict, rows: list[dict], path: Path):
 def main(
     release: Annotated[Path, typer.Argument()],
     prefixes: Annotated[Path, typer.Option(help="Extended prefix map (YAML)")],
-    metadata: Annotated[Path, typer.Option(help="SSSOM mapping set metadata (YAML)")],
+    mapping_set_id: Annotated[str, typer.Option(help="The mapping set's IRI")],
     output: Annotated[Path, typer.Option()],
+    metadata: Annotated[
+        Path | None, typer.Option(help="More SSSOM mapping set metadata (YAML): added, and replaces what is worked out")
+    ] = None,
 ):
     """Project a SourceRelease's mappings to SSSOM TSV."""
     converter = load_converter(prefixes)
-    header, rows = project(load_yaml(release), converter, yaml.safe_load(metadata.read_text()))
+    stated = yaml.safe_load(metadata.read_text()) if metadata else {}
+    header, rows = project(load_yaml(release), converter, {"mapping_set_id": mapping_set_id, **stated})
     write(header, rows, output)
 

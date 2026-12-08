@@ -19,7 +19,6 @@ OBO properties, so nothing has to be rewritten before the shared queries read it
 |---|---|
 | `sparql/01-mark-in-scope.ru` | the scope: the two branches, as in mondo-ingest's `ncit-relevant-signature.sparql`, and the parents their classes have outside them |
 | `sparql/parents.rq` | replaces the shared query: a parent outside the branches gets no parents of its own |
-| `ncit.metadata.sssom.yml` | SSSOM metadata for the empty mapping set |
 
 Labels, definitions, synonyms, subsets and the release metadata come from mondo-source's
 shared queries. No `STRIP_BRACKETS`: mondo-ingest doesn't run its bracket rule on NCIT.

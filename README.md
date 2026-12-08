@@ -24,9 +24,9 @@ One Python package, `mondo-source`, and one directory per source:
 |---|---|---|
 | `src/mondo_source` | The shared code and data: the schema, the prefix map, the shared SPARQL, the Python (one `mondo-source` CLI), the make rules (`source.mk`), and files copied from mondo-ingest | A released package, or part of mondo-ingest |
 | `sources/ordo` | ORDO's own: its Makefile settings, SPARQL and SSSOM metadata. [README](sources/ordo/README.md) | ORDO's source repo |
-| `sources/icd10who` | ICD10WHO's own, likewise. [README](sources/icd10who/README.md) | Part of mondo-ingest-icd10who |
+| `sources/icd10who` | ICD10WHO's own: its Makefile settings and 2 SPARQL files. [README](sources/icd10who/README.md) | Part of mondo-ingest-icd10who |
 | `sources/doid` | DOID's own: its Makefile settings, 2 SPARQL files and SSSOM metadata. [README](sources/doid/README.md) | Part of mondo-ingest-doid |
-| `sources/ncit` | NCIT's own: its Makefile settings, 2 SPARQL files and SSSOM metadata. [README](sources/ncit/README.md) | NCIT's source repo |
+| `sources/ncit` | NCIT's own: its Makefile settings and 2 SPARQL files. [README](sources/ncit/README.md) | NCIT's source repo |
 | `sources/oncotree` | OncoTree's own: its Makefile, the script that reads its JSON, and SSSOM metadata. [README](sources/oncotree/README.md) | OncoTree's source repo |
 
 No source directory is a package: its Makefile runs the `mondo-source` CLI from the
@@ -161,11 +161,13 @@ source RDF --mondo-source assemble: load into Oxigraph, SPARQL updates, SELECTs-
 
 A directory under `sources/` with:
 - a `Makefile` setting `SOURCE`, `SOURCE_URL`, `SOURCE_FILE` (RDF/XML as `.owl`, or
-  Turtle) and `SSSOM_METADATA`, and `STRIP_BRACKETS` if Mondo takes its bracket-stripped
-  names, then including `source.mk`;
+  Turtle), and `STRIP_BRACKETS` if Mondo takes its bracket-stripped names, then
+  including `source.mk`;
 - `sparql/` with at least a scope update, plus whatever rewrites the source into OBO
   conventions and whatever queries it needs beyond the shared ones;
-- its SSSOM metadata;
+- SSSOM metadata, named in `SSSOM_METADATA`, if its mapping set has a description, a
+  creator or a licence of its own. Without it the set has its IRI, the release's
+  version and the source's licence;
 - its prefixes, added to the shared `prefixes.yaml`.
 
 A source that isn't RDF has no `SOURCE_URL`, `SOURCE_FILE` or `sparql/`. Its Makefile

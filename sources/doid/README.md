@@ -16,7 +16,7 @@ parents, subsets, obsoletions and replacements as they are.
 |---|---|
 | `sparql/01-mark-in-scope.ru` | the scope: every class in DOID's namespace |
 | `sparql/mappings.rq` | DOID's xrefs and SKOS mappings, and Mondo's reading of a term's only OMIM xref as an exact match |
-| `doid.metadata.sssom.yml` | SSSOM metadata |
+| `doid.metadata.sssom.yml` | what the SSSOM file says of itself beyond the defaults: a description, mondo-ingest's licence and creator for it |
 
 Everything else comes from mondo-source's shared queries. `STRIP_BRACKETS` is on, as
 mondo-ingest runs its bracket rule on DOID.

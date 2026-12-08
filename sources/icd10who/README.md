@@ -22,7 +22,6 @@ exactly one label and one parent.
 |---|---|
 | `sparql/01-mark-in-scope.ru` | the scope: every class in the ICD10WHO namespace, as in mondo-ingest's `icd10who-relevant-signature.sparql` |
 | `sparql/metadata.rq` | the version, read from the ontology's `rdfs:comment`, which is all the Turtle says about its release |
-| `icd10who.metadata.sssom.yml` | SSSOM metadata for the empty mapping set |
 
 Everything else comes from mondo-source's shared queries. Of mondo-ingest's ICD10WHO
 recipe, two steps change the content, and both are in mondo-source's `mondo_synonyms.py`:

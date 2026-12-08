@@ -28,6 +28,9 @@
 - {prefix: UMLS, uri_prefix: "http://linkedlifedata.com/resource/umls/id/"}
 - {prefix: MedDRA, uri_prefix: "https://identifiers.org/meddra/"}
 - {prefix: ICD10WHO, uri_prefix: "https://icd.who.int/browse10/2019/en#/"}
+# NOTE: a placeholder, the one Mondo's own SSSOM config has for ONCOTREE.
+- {prefix: ONCOTREE, uri_prefix: "http://purl.obolibrary.org/obo/mondo/mappings/unknown_prefix/ONCOTREE/"}
+- {prefix: NCIT, uri_prefix: "http://purl.obolibrary.org/obo/NCIT_"}
 
 # Gene-disease relation targets
 - {prefix: HGNC, uri_prefix: "http://identifiers.org/hgnc/"}

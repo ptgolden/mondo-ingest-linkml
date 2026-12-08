@@ -40,4 +40,5 @@ norecursedirs = [".*", "tmp", "release"]
 [tool.pyright]
 venvPath = "."
 venv = ".venv"
-include = ["src"]
+include = ["src", "sources"]
+exclude = ["**/tmp", "**/release", "**/.*"]

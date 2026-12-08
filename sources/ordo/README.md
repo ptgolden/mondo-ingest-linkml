@@ -10,7 +10,7 @@ shared rules (`make`, `make bundle`, `make validate`, `make refresh`; see the
 |---|---|
 | `sparql/00-part-of-as-parents.ru` | mondo-ingest's own query, verbatim: Mondo reads ORDO's `part_of` as hierarchy |
 | `sparql/01-mark-in-scope.ru` | the scope: descendants of Disorder, Group of disorders, Subtype of a disorder and Inactive clinical entity, minus gene classes, plus the named ancestors of those roots |
-| `sparql/02-as-obo.ru` | ORDO's conventions rewritten as OBO ones, for the shared queries: `alternative_term` as exact synonym, `efo:definition`, Inactive clinical entity as deprecated, Moved to as `replaced_by`, Referred to as `consider` |
+| `sparql/02-as-obo.ru` | ORDO's conventions rewritten as OBO ones, for the shared queries: Inactive clinical entity as deprecated, Moved to as `replaced_by`, Referred to as `consider`. Its synonyms and definitions are rewritten by the shared property map |
 | `sparql/mappings.rq` | ORDO's qualified xrefs as SSSOM mappings, the precision code as predicate |
 | `sparql/relationships.rq` | gene relations, turned around onto the disease |
 | `sparql/subsets.rq` | `mondo#ordo_<category>` subsets, in place of the shared query: ORDO has no `inSubset` |

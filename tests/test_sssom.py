@@ -1,6 +1,6 @@
 import curies
 
-from mondo_source.sssom import project, write
+from mondo_source.sssom import columns, project, write
 
 CONVERTER = curies.Converter.from_prefix_map(
     {
@@ -74,3 +74,17 @@ def test_the_file_is_the_header_as_comments_then_the_rows(tmp_path):
     table = [line.split("\t") for line in lines if not line.startswith("#")]
     assert table[0] == ["subject_id", "subject_label", "predicate_id", "object_id", "mapping_justification", "comment"]
     assert table[1] == ["EX:1", "one", "skos:exactMatch", "MONDO:0000001", "semapv:ManualMappingCuration", ""]
+
+
+def test_a_slot_beyond_the_usual_columns_gets_a_column_after_them(tmp_path):
+    labelled = {**MAPPING, "object_label": "a Mondo class", "predicate_label": "exact match"}
+    release = {**RELEASE, "terms": [{"id": "EX:1", "label": "one", "mappings": [MAPPING, labelled]}]}
+    path = tmp_path / "example.sssom.tsv"
+
+    write(*project(release, CONVERTER, {}), path)
+
+    table = [line.split("\t") for line in path.read_text().splitlines() if not line.startswith("#")]
+    assert columns([MAPPING]) == table[0][:6]
+    assert table[0][6:] == ["predicate_label", "object_label"]
+    assert table[1][6:] == ["", ""]
+    assert table[2][6:] == ["exact match", "a Mondo class"]

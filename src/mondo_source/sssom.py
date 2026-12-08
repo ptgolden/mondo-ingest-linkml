@@ -14,9 +14,11 @@ import curies
 import typer
 import yaml
 
+from mondo_source.datamodel import TermMapping
 from mondo_source.prefixes import load_converter
 from mondo_source.yamlio import load_yaml
 
+# The columns every file has, used or not, in mondo-ingest's order.
 COLUMNS = ["subject_id", "subject_label", "predicate_id", "object_id", "mapping_justification", "comment"]
 
 # Set-level slots whose values are entity references. mondo-ingest's metadata gives
@@ -52,11 +54,19 @@ def project(release: dict, converter: curies.Converter, metadata: dict) -> tuple
     return header, rows
 
 
+def columns(rows: list[dict]) -> list[str]:
+    """COLUMNS, then every other slot a mapping has, in the schema's order."""
+    used: set[str] = set()
+    for row in rows:
+        used.update(row)
+    return [*COLUMNS, *(slot for slot in TermMapping.model_fields if slot in used and slot not in COLUMNS)]
+
+
 def write(header: dict, rows: list[dict], path: Path):
     with open(path, "w", newline="") as out:
         for line in yaml.safe_dump(header, sort_keys=False, allow_unicode=True).splitlines():
             out.write(f"#{line}\n")
-        writer = csv.DictWriter(out, COLUMNS, delimiter="\t", lineterminator="\n", extrasaction="raise")
+        writer = csv.DictWriter(out, columns(rows), delimiter="\t", lineterminator="\n", extrasaction="raise")
         writer.writeheader()
         writer.writerows(rows)
 

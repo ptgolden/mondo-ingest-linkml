@@ -13,6 +13,8 @@
 - {prefix: semapv, uri_prefix: "https://w3id.org/semapv/vocab/"}
 # Not "mondo": LinkML treats prefixes case-insensitively, so it would collide with MONDO.
 - {prefix: mondo_vocab, uri_prefix: "http://purl.obolibrary.org/obo/mondo#"}
+# NCIT's own subsets (ncit#oncotree_slim). Not "ncit", for the same reason.
+- {prefix: ncit_vocab, uri_prefix: "http://purl.obolibrary.org/obo/ncit#"}
 - {prefix: RO, uri_prefix: "http://purl.obolibrary.org/obo/RO_"}
 - {prefix: orcid, uri_prefix: "https://orcid.org/"}
 

@@ -1,0 +1,6 @@
+# Mondo takes in no mappings from NCIT (mondo-ingest's component has none on these
+# classes), so ncit.sssom.tsv is this header alone.
+mapping_set_id: http://purl.obolibrary.org/obo/mondo/sources/mappings/ncit.sssom.tsv
+mapping_set_description: NCIT mappings Mondo takes in from the NCI Thesaurus OBO Edition. None are taken in, so this set is empty.
+# The OBO Edition's ontology header states no licence.
+license: https://w3id.org/sssom/license/unspecified

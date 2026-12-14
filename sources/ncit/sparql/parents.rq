@@ -1,0 +1,13 @@
+# -> Term.parents: the named superclasses of a class in the two branches. Replaces the
+# shared query, which would also give a parent outside the branches its own parents,
+# where those happen to be terms too. Such a class is here only because something in a
+# branch is under it (01-mark-in-scope.ru), and mondo-ingest's component gives it none.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+SELECT DISTINCT ?id ?parents
+WHERE {
+  VALUES ?root { obo:NCIT_C3262 obo:NCIT_C134533 }
+  ?id rdfs:subClassOf* ?root ;
+      rdfs:subClassOf ?parents .
+  FILTER(isIRI(?id) && isIRI(?parents))
+}

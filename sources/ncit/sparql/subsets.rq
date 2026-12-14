@@ -1,0 +1,9 @@
+# -> Term.subsets: oboInOwl:inSubset, as an IRI. NCIT's subsets are themselves NCIT
+# concepts (terminology subsets such as C183067), mostly outside the Neoplasm branch.
+PREFIX oio: <http://www.geneontology.org/formats/oboInOwl#>
+SELECT DISTINCT ?id ?subsets
+WHERE {
+  ?id <https://w3id.org/monarch-initiative/mondo-source/in_scope> ?in ;
+      oio:inSubset ?subsets .
+  FILTER(isIRI(?subsets))
+}

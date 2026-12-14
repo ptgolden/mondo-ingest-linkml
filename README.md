@@ -25,12 +25,13 @@ One Python package, `mondo-source`, and one directory per source:
 | `src/mondo_source` | The shared code and data: the schema, the prefix map, the shared SPARQL, the Python (one `mondo-source` CLI), the make rules (`source.mk`), and files copied from mondo-ingest | A released package, or part of mondo-ingest |
 | `sources/ordo` | ORDO's own: its Makefile settings, SPARQL and SSSOM metadata. [README](sources/ordo/README.md) | ORDO's source repo |
 | `sources/icd10who` | ICD10WHO's own, likewise. [README](sources/icd10who/README.md) | Part of mondo-ingest-icd10who |
+| `sources/ncit` | NCIT's own: its Makefile settings, 3 SPARQL files and SSSOM metadata. [README](sources/ncit/README.md) | NCIT's source repo |
 | `sources/oncotree` | OncoTree's own: its Makefile, the script that reads its JSON, and SSSOM metadata. [README](sources/oncotree/README.md) | OncoTree's source repo |
 
 No source directory is a package: its Makefile runs the `mondo-source` CLI from the
-project it sits in. The two RDF sources hold no Python: ORDO's is 7 SPARQL files and
-ICD10WHO's is 2. OncoTree isn't RDF, so its directory has one script, `extract.py`, which
-runs in the same environment and imports the package's models.
+project it sits in. The three RDF sources hold no Python: ORDO's is 6 SPARQL files,
+NCIT's is 3 and ICD10WHO's is 2. OncoTree isn't RDF, so its directory has one script,
+`extract.py`, which runs in the same environment and imports the package's models.
 
 ## Running it
 

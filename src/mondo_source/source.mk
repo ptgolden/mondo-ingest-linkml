@@ -22,6 +22,9 @@
 #
 #   SOURCE_URL      where to download the source (RDF/XML or Turtle)
 #   SOURCE_FILE     where to keep the download; its extension gives its RDF format
+#   CURL_OPTIONS    optional. More options for the download, for a source that wants a
+#                   key: a header that takes it from the environment. SOURCE_URL is
+#                   published in the release's metadata, so a key is never part of it
 #
 # An RDF source's <source>.yaml is built in-process: the source is loaded into Oxigraph
 # and queried with the SPARQL in mondo-source's sparql/ and the source's own sparql/,
@@ -94,7 +97,7 @@ DOWNLOADS := $(SOURCE_FILE) $(TMP)/source-url.txt
 
 $(SOURCE_FILE):
 	mkdir -p $(dir $@) $(TMP)
-	curl -sSfL -o $@.part $(SOURCE_URL)
+	curl -sSfL $(CURL_OPTIONS) -o $@.part $(SOURCE_URL)
 	mv $@.part $@
 	echo $(SOURCE_URL) > $(TMP)/source-url.txt
 

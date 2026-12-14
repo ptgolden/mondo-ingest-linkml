@@ -26,12 +26,13 @@ One Python package, `mondo-source`, and one directory per source:
 | `sources/ordo` | ORDO's own: its Makefile settings, SPARQL and SSSOM metadata. [README](sources/ordo/README.md) | ORDO's source repo |
 | `sources/icd10who` | ICD10WHO's own: its Makefile settings and 2 SPARQL files. [README](sources/icd10who/README.md) | Part of mondo-ingest-icd10who |
 | `sources/doid` | DOID's own: its Makefile settings, 2 SPARQL files and SSSOM metadata. [README](sources/doid/README.md) | Part of mondo-ingest-doid |
+| `sources/icd10cm` | ICD10CM's own: its Makefile settings and 1 SPARQL file. [README](sources/icd10cm/README.md) | Part of mondo-ingest-icd10cm |
 | `sources/ncit` | NCIT's own: its Makefile settings and 2 SPARQL files. [README](sources/ncit/README.md) | NCIT's source repo |
 | `sources/oncotree` | OncoTree's own: its Makefile, the script that reads its JSON, and SSSOM metadata. [README](sources/oncotree/README.md) | OncoTree's source repo |
 
 No source directory is a package: its Makefile runs the `mondo-source` CLI from the
-project it sits in. The four RDF sources hold no Python: ORDO's is 6 SPARQL files, and
-DOID's, NCIT's and ICD10WHO's are 2 each. OncoTree isn't RDF, so its directory has one script,
+project it sits in. The five RDF sources hold no Python: ORDO's is 6 SPARQL files,
+DOID's, NCIT's and ICD10WHO's are 2 each, and ICD10CM's is 1. OncoTree isn't RDF, so its directory has one script,
 `extract.py`, which runs in the same environment and imports the package's models.
 
 ## Running it
@@ -162,9 +163,11 @@ source RDF --mondo-source assemble: load into Oxigraph, SPARQL updates, SELECTs-
 A directory under `sources/` with:
 - a `Makefile` setting `SOURCE`, `SOURCE_URL`, `SOURCE_FILE` (RDF/XML as `.owl`, or
   Turtle), and `STRIP_BRACKETS` if Mondo takes its bracket-stripped names, then
-  including `source.mk`;
+  including `source.mk`. If the download wants a key, `CURL_OPTIONS` sends it in a
+  header, from the environment: `SOURCE_URL` is published in the release's metadata;
 - `sparql/` with at least a scope update, plus whatever rewrites the source into OBO
-  conventions and whatever queries it needs beyond the shared ones;
+  conventions beyond the shared property map, and whatever queries it needs beyond
+  the shared ones;
 - SSSOM metadata, named in `SSSOM_METADATA`, if its mapping set has a description, a
   creator or a licence of its own. Without it the set has its IRI, the release's
   version and the source's licence;

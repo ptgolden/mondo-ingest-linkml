@@ -4,12 +4,17 @@ The default query for each Term slot whose OBO-in-OWL reading is standard. A sou
 replaces one by putting a file of the same name in its own `sparql/`, and adds its own
 for slots not here (mappings, relationships).
 
-They assume two things of the source's updates (`*.ru`, which run first):
+Updates (`*.ru`) run first, the shared one and then the source's. The queries assume
+two things by the time they run:
 
 - every class Mondo takes in is marked
-  `<https://w3id.org/monarch-initiative/mondo-source/in_scope> true`;
-- anything Mondo reads differently from OBO conventions has been rewritten into them
-  (e.g. ORDO's `efo:alternative_term` as `oboInOwl:hasExactSynonym`).
+  `<https://w3id.org/monarch-initiative/mondo-source/in_scope> true`. That is always the
+  source's own update;
+- anything Mondo reads differently from OBO conventions has been rewritten into them.
+  `00-property-map.ru` does it for the properties mondo-ingest renames in every source
+  (`skos:prefLabel` as the label; `skos:altLabel`, `efo:alternative_term` and
+  IAO:0000118 as exact synonyms; `efo:definition` as the definition). A source's own
+  update does the rest (ORDO's Inactive clinical entity as deprecated).
 
 | Query | Slot | Reads |
 |---|---|---|

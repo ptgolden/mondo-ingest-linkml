@@ -1,11 +1,9 @@
 # Rewrite what Mondo reads from ORDO into OBO-in-OWL conventions, so mondo-source's
-# shared queries (terms, synonyms, consider) read it. ORDO itself uses none of the
-# OBO properties written here.
+# shared queries (terms, consider) read it. ORDO itself uses none of the OBO properties
+# written here. Its synonyms (efo:alternative_term) and definitions (efo:definition) are
+# rewritten by the shared 00-property-map.ru; ORDO's only citation for any definition
+# is "Orphanet", which is not taken in.
 #
-# - efo:alternative_term: unscoped in ORDO; Mondo reads them as EXACT (mondo-ingest's
-#   property map).
-# - efo:definition -> IAO:0000115. ORDO's only citation for any definition is
-#   "Orphanet"; not taken in.
 # - Everything under Inactive clinical entity (C041), including C041 and its own
 #   category classes, is deprecated (mondo-ingest's fix_deprecated.ru). ORDO's
 #   free-text reason_for_inactivation is not taken in.
@@ -15,14 +13,9 @@
 #   -> oboInOwl:consider.
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX efo: <http://www.ebi.ac.uk/efo/>
 PREFIX obo: <http://purl.obolibrary.org/obo/>
 PREFIX oio: <http://www.geneontology.org/formats/oboInOwl#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-
-INSERT { ?id oio:hasExactSynonym ?s } WHERE { ?id efo:alternative_term ?s } ;
-
-INSERT { ?id obo:IAO_0000115 ?d } WHERE { ?id efo:definition ?d } ;
 
 INSERT { ?id owl:deprecated "true"^^xsd:boolean }
 WHERE { ?id rdfs:subClassOf* <http://www.orpha.net/ORDO/Orphanet_C041> } ;

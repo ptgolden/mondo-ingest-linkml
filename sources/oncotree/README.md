@@ -23,7 +23,7 @@ version released the same day, which is the name it stays available under.
 | `Makefile` | the two URLs, the rules that download them, and the rule that runs `extract.py` |
 | `extract.py` | reads the two documents and writes the extract that `mondo-source finalize` takes |
 | `test_oncotree.py` | its tests |
-| `oncotree.metadata.sssom.yml` | SSSOM metadata for its mappings |
+| `oncotree.metadata.sssom.yml` | a description for its SSSOM file |
 
 Everything after the extract is mondo-source's: the checks, Mondo's synonym from each
 label, the YAML, and the SSSOM and OWL renderings.

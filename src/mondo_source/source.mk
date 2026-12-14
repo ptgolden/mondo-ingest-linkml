@@ -11,7 +11,8 @@
 # The source's Makefile sets, before including this file:
 #
 #   SOURCE          short id, e.g. ordo; names every output
-#   SSSOM_METADATA  mapping set metadata for <source>.sssom.tsv
+#   SSSOM_METADATA  optional. More mapping set metadata for <source>.sssom.tsv (a
+#                   description, a creator, a licence other than the source's)
 #   MONDO_SOURCE    this package's data directory (`mondo-source data-dir`)
 #   STRIP_BRACKETS  optional. If set, Mondo also takes each label and exact synonym
 #                   without its final bracketed part, as a generated synonym
@@ -42,6 +43,7 @@
 # inside the ODK image, for the metrics.
 
 COMPONENT_IRI := http://purl.obolibrary.org/obo/mondo/sources/$(SOURCE).owl
+MAPPING_SET_IRI := http://purl.obolibrary.org/obo/mondo/sources/mappings/$(SOURCE).sssom.tsv
 
 SCHEMA := $(MONDO_SOURCE)/schema/mondo_source.yaml
 PREFIXES := $(MONDO_SOURCE)/prefixes.yaml
@@ -123,7 +125,8 @@ refresh:
 $(RELEASE)/$(SOURCE).sssom.tsv: $(RELEASE)/$(SOURCE).yaml $(PREFIXES) $(SSSOM_METADATA) $(PYTHON_SRC)
 	uv run mondo-source sssom $< \
 		--prefixes $(PREFIXES) \
-		--metadata $(SSSOM_METADATA) \
+		--mapping-set-id $(MAPPING_SET_IRI) \
+		$(if $(SSSOM_METADATA),--metadata $(SSSOM_METADATA)) \
 		--output $@
 
 # <source>.owl: linkml-owl renders <source>.yaml from the schema's `owl` annotations,

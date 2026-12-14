@@ -1,0 +1,4 @@
+mapping_set_description: The xrefs and SKOS mappings the Human Disease Ontology states of its terms.
+# What mondo-ingest's own metadata/doid.metadata.sssom.yml states.
+license: https://creativecommons.org/licenses/by/4.0/
+creator_id: https://orcid.org/0000-0002-2906-7319
